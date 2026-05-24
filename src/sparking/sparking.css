@@ -1,0 +1,272 @@
+/* ==========================================================================
+   SparkBar — Light warm theme
+   ========================================================================== */
+
+/* Base bar */
+.spark-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  z-index: var(--z-sticky, 100);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  transition: transform var(--duration-fast, 150ms) var(--ease-out),
+              filter var(--duration-fast, 150ms) var(--ease-out);
+}
+
+.spark-bar--with-tabs {
+  bottom: 56px;
+}
+
+/* Light glass background */
+.spark-bar__inner {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 var(--spacing-md, 16px);
+  gap: var(--spacing-sm, 8px);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+}
+
+/* Top gradient border */
+.spark-bar__border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-primary, #e96950) 20%,
+    var(--color-secondary, #f59e0b) 50%,
+    var(--color-accent, #38bdf8) 80%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: sparkBorderFlow 4s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes sparkBorderFlow {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Type icon */
+.spark-bar__icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm, 8px);
+  background: rgba(233, 105, 80, 0.1);
+  color: var(--color-primary, #e96950);
+  font-size: 12px;
+}
+
+.spark-bar__icon--bounce {
+  animation: sparkIconBounce 0.4s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+@keyframes sparkIconBounce {
+  0%   { transform: scale(0.6); opacity: 0.4; }
+  50%  { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.spark-bar__icon-loading {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary, #e96950);
+  animation: sparkDotPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes sparkDotPulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50%      { opacity: 1;   transform: scale(1.1); }
+}
+
+/* Content area */
+.spark-bar__content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+.spark-bar__text {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  color: var(--color-text, #2d2d3a);
+  letter-spacing: 0.01em;
+}
+
+.spark-bar__dash {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted, #999);
+  flex-shrink: 0;
+}
+
+.spark-bar__source {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary, #666);
+  flex-shrink: 0;
+}
+
+/* Arrow icon */
+.spark-bar__arrow {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--color-text-secondary, #999);
+  transition: background var(--duration-fast, 150ms) ease,
+              color var(--duration-fast, 150ms) ease;
+}
+
+/* Shimmer loading state */
+.spark-bar__shimmer {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm, 8px);
+}
+
+.spark-bar__shimmer-line {
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.03) 25%,
+    rgba(0, 0, 0, 0.06) 50%,
+    rgba(0, 0, 0, 0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: sparkShimmer 1.5s ease-in-out infinite;
+}
+
+.spark-bar__shimmer-line--short {
+  height: 8px;
+}
+
+@keyframes sparkShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Slide animations */
+.spark-bar__content--exit {
+  animation: sparkSlideUp 200ms var(--ease-in-out) forwards;
+}
+
+.spark-bar__content--enter {
+  animation: sparkSlideIn 300ms var(--ease-out) forwards;
+}
+
+@keyframes sparkSlideUp {
+  0%   { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+@keyframes sparkSlideIn {
+  0%   { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Hover / press feedback */
+@media (hover: hover) {
+  .spark-bar:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.02);
+  }
+
+  .spark-bar:hover .spark-bar__arrow {
+    background: rgba(0, 0, 0, 0.08);
+    color: var(--color-text, #2d2d3a);
+  }
+
+  .spark-bar:hover .spark-bar__border {
+    opacity: 0.8;
+  }
+
+  .spark-bar:active {
+    transform: translateY(0) scale(0.985);
+    filter: brightness(0.98);
+    transition-duration: 80ms;
+  }
+}
+
+.spark-bar:focus-visible {
+  outline: 2px solid var(--color-primary, #e96950);
+  outline-offset: -2px;
+  border-radius: 0;
+}
+
+.spark-bar--converting .spark-bar__inner {
+  animation: sparkConverting 0.6s ease-in-out infinite;
+}
+
+@keyframes sparkConverting {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.7; }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .spark-bar__inner {
+    padding: 0 var(--spacing-sm, 8px);
+    gap: 6px;
+  }
+
+  .spark-bar__content {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .spark-bar__text { font-size: 0.75rem; }
+  .spark-bar__source { font-size: 0.6875rem; }
+  .spark-bar__dash { font-size: 0.75rem; }
+  .spark-bar__icon { width: 22px; height: 22px; }
+  .spark-bar__arrow { width: 18px; height: 18px; }
+}
+
+@media (min-width: 481px) {
+  .spark-bar__inner {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg, 24px);
+    border-radius: var(--radius-lg, 16px) var(--radius-lg, 16px) 0 0;
+    border: 1px solid var(--color-border);
+    border-bottom: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .spark-bar__inner {
+    max-width: 720px;
+  }
+}

@@ -1,0 +1,20 @@
+# Dependency directories
+node_modules/
+
+# Build outputs
+dist/
+
+# API keys and local configs
+.env
+.env.local
+.env.*.local
+
+# IDE and browser session caches
+.chrome_cdp/
+.chrome_cdp2/
+.edge_debug/
+.vscode/
+.idea/
+
+# Log files
+*.log

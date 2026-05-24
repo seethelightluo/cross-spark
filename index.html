@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0d0d1a" />
+    <title>AI 灵感卡片</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+    <script>
+      (function() {
+        function showBanner(title, content, stack) {
+          const div = document.createElement('div');
+          div.id = 'debug-err-banner';
+          div.style.position = 'fixed';
+          div.style.top = '0';
+          div.style.left = '0';
+          div.style.width = '100%';
+          div.style.background = '#e11d48';
+          div.style.color = '#ffffff';
+          div.style.zIndex = '999999';
+          div.style.padding = '20px';
+          div.style.boxSizing = 'border-box';
+          div.style.fontSize = '14px';
+          div.style.fontFamily = 'monospace';
+          div.style.maxHeight = '50vh';
+          div.style.overflowY = 'auto';
+          div.style.borderBottom = '4px solid #9f1239';
+          div.style.boxShadow = '0 10px 15px -3px rgba(0, 0, 0, 0.5)';
+          div.innerHTML = '<h3 style="margin:0 0 10px 0;font-size:16px;">❌ ' + title + '</h3>' +
+                          '<div style="margin-bottom:8px;font-weight:bold;">' + content + '</div>' +
+                          '<pre style="margin:0;white-space:pre-wrap;font-size:12px;opacity:0.9;">' + (stack || '') + '</pre>';
+          document.body.appendChild(div);
+          
+          // Send to local logging micro server if running
+          fetch('http://localhost:3005/error', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title, content, stack })
+          }).catch(function() {});
+        }
+
+        window.addEventListener('error', function(e) {
+          showBanner('Global Runtime Error', e.message + ' at ' + e.filename + ':' + e.lineno + ':' + e.colno, e.error ? e.error.stack : '');
+        });
+
+        window.addEventListener('unhandledrejection', function(e) {
+          const reason = e.reason;
+          const msg = reason ? (reason.message || reason) : 'Unknown promise rejection';
+          const stack = reason ? reason.stack : '';
+          showBanner('Unhandled Promise Rejection', msg, stack);
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
